@@ -1,1 +1,512 @@
-# filosofy
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реклама и PR · Что важно специалисту</title>
+    <!-- Google Fonts для современной типографики -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f7f5f0;
+            font-family: 'Inter', sans-serif;
+            color: #1e1e1e;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1), 0 4px 16px -4px rgba(0, 0, 0, 0.02);
+            padding: 3rem 2.5rem;
+            border: 1px solid #eae7e0;
+        }
+
+        /* Шапка */
+        .hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: #1e1e1e;
+            color: #fff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #333;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #0f0f0f;
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Сетка */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 3rem 0 2.5rem;
+        }
+
+        /* Карточки */
+        .card {
+            background: #faf9f7;
+            border-radius: 2rem;
+            padding: 1.8rem 1.8rem 2rem;
+            border: 1px solid #ece8e2;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #c9c2b8;
+            box-shadow: 0 16px 24px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            color: #1e1e1e;
+            background: #ffffff;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            border: 1px solid #e0dad2;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            letter-spacing: -0.01em;
+            color: #0f0f0f;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: #3d3d3d;
+            flex-grow: 1;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin-top: auto;
+        }
+
+        .tag {
+            background: #ffffff;
+            border: 1px solid #d9d2c8;
+            border-radius: 100px;
+            padding: 0.25rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #2b2b2b;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        /* Блок с цитатой / акцентом */
+        .highlight {
+            background: #1e1e1e;
+            color: #ffffff;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            margin: 2.8rem 0 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .highlight-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            max-width: 600px;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+
+        .highlight-text i {
+            color: #b0b0b0;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 1.2rem;
+            display: block;
+            margin-top: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        .highlight-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: right;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #b0b0b0;
+            font-weight: 500;
+        }
+
+        /* Список важных качеств */
+        .skills-section {
+            margin: 3rem 0 2rem;
+            background: #faf9f7;
+            border-radius: 2rem;
+            padding: 2.2rem 2.2rem;
+            border: 1px solid #ece8e2;
+        }
+
+        .skills-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .skills-section h2 i {
+            font-size: 1.8rem;
+            color: #1e1e1e;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem 1.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .skill-check {
+            background: #1e1e1e;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .skill-item p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1e1e1e;
+        }
+
+        .skill-item small {
+            display: block;
+            font-weight: 400;
+            color: #5a5a5a;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Футер */
+        .footer-note {
+            text-align: center;
+            margin-top: 3.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e2ddd6;
+            font-size: 0.9rem;
+            color: #7a7a7a;
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            font-size: 0.9rem;
+            color: #1e1e1e;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .container {
+                padding: 2rem 1.5rem;
+                border-radius: 1.8rem;
+            }
+
+            .highlight {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem 1.8rem;
+            }
+
+            .highlight-stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .stat-item {
+                text-align: left;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .skills-section {
+                padding: 1.8rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.7rem;
+            }
+
+            .container {
+                padding: 1.8rem 1.2rem;
+                border-radius: 1.5rem;
+            }
+
+            .card {
+                padding: 1.5rem 1.3rem;
+            }
+
+            .grid {
+                gap: 1.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="hero">
+            <span class="hero-badge">PRO-навыки</span>
+            <h1>Реклама &amp; PR:<br>что важно специалисту</h1>
+            <p class="hero-description">
+                Не просто инструменты и тренды. Глубокое понимание аудитории, этики и измеримого результата — 
+                вот что отличает профессионала в современном коммуникационном мире.
+            </p>
+        </div>
+
+        <!-- Основная сетка с карточками -->
+        <div class="grid">
+            <!-- Карточка 1: Стратегическое мышление -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-chess-queen"></i></div>
+                <h3>Стратегическое мышление</h3>
+                <p>Умение видеть цель, а не только тактику. Специалист по рекламе и PR строит коммуникацию, опираясь на бизнес-задачи, анализ рынка и долгосрочные последствия.</p>
+                <div class="card-tags">
+                    <span class="tag">SWOT</span>
+                    <span class="tag">позиционирование</span>
+                    <span class="tag">KPI</span>
+                </div>
+            </div>
+
+            <!-- Карточка 2: Понимание аудитории -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-users"></i></div>
+                <h3>Глубокое понимание аудитории</h3>
+                <p>Знание портрета ЦА, её болей, ценностей и медиапотребления. Без этого даже креативная кампания не даст отклика.</p>
+                <div class="card-tags">
+                    <span class="tag">портрет ЦА</span>
+                    <span class="tag">сегментация</span>
+                    <span class="tag">JTBD</span>
+                </div>
+            </div>
+
+            <!-- Карточка 3: Медиаграмотность и работа с данными -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Аналитика и данные</h3>
+                <p>Современный PR и реклама немыслимы без измеримости. Специалист должен уметь читать метрики, работать с веб-аналитикой и оценивать эффективность.</p>
+                <div class="card-tags">
+                    <span class="tag">медиаметрия</span>
+                    <span class="tag">ROMI</span>
+                    <span class="tag">A/B тесты</span>
+                </div>
+            </div>
+
+            <!-- Карточка 4: Креативность и контент -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h3>Креатив и сторителлинг</h3>
+                <p>Создание запоминающихся сообщений и визуального контента. Умение рассказывать истории, которые цепляют и работают на бренд.</p>
+                <div class="card-tags">
+                    <span class="tag">копирайтинг</span>
+                    <span class="tag">брендинг</span>
+                    <span class="tag">визуал</span>
+                </div>
+            </div>
+
+            <!-- Карточка 5: Кризисные коммуникации -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
+                <h3>Кризисный PR</h3>
+                <p>Готовность к нестандартным ситуациям. Быстрая реакция, прозрачность и сохранение репутации — ключевые навыки в кризисных коммуникациях.</p>
+                <div class="card-tags">
+                    <span class="tag">антикризис</span>
+                    <span class="tag">репутация</span>
+                    <span class="tag">мониторинг</span>
+                </div>
+            </div>
+
+            <!-- Карточка 6: Этика и доверие -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-scale-balanced"></i></div>
+                <h3>Этика и прозрачность</h3>
+                <p>Доверие аудитории зарабатывается честностью. Специалист по PR и рекламе понимает границы допустимого и социальную ответственность бренда.</p>
+                <div class="card-tags">
+                    <span class="tag">законы</span>
+                    <span class="tag">этика</span>
+                    <span class="tag">ESG</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Акцентный блок (цифры и цитата) -->
+        <div class="highlight">
+            <div class="highlight-text">
+                «Данные без интуиции — слепы, интуиция без данных — опасна»
+                <i>— принцип современного коммуникатора</i>
+            </div>
+            <div class="highlight-stats">
+                <div class="stat-item">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">PR-специалистов<br>используют аналитику</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3.2×</div>
+                    <div class="stat-label">рост доверия<br>к прозрачным брендам</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция навыков / что еще важно -->
+        <div class="skills-section">
+            <h2><i class="fas fa-circle-check"></i> На что еще обратить внимание</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <span class="skill-check"><i class="fas fa-check"></i></span>
+                    <div>
+                        <p>Цифровые инструменты и AI</p>
+                        <small>Базовое понимание SEO, таргетинга, работы с нейросетями в контенте</small>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-check"><i class="fas fa-check"></i></span>
+                    <div>
+                        <p>Навыки переговоров и нетворкинга</p>
+                        <small>Работа с журналистами, блогерами, партнерами и стейкхолдерами</small>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-check"><i class="fas fa-check"></i></span>
+                    <div>
+                        <p>Проектное управление</p>
+                        <small>Ведение кампаний от брифа до финального отчета в срок и в бюджет</small>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-check"><i class="fas fa-check"></i></span>
+                    <div>
+                        <p>Кросскультурная коммуникация</p>
+                        <small>Адаптация сообщений для разных рынков и аудиторий</small>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-check"><i class="fas fa-check"></i></span>
+                    <div>
+                        <p>Управление репутацией онлайн</p>
+                        <small>Мониторинг отзывов, работа с негативом и формирование комьюнити</small>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-check"><i class="fas fa-check"></i></span>
+                    <div>
+                        <p>Гибкость и адаптивность</p>
+                        <small>Быстрая реакция на тренды и изменения в медиапространстве</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <div class="footer-note">
+            <i class="fas fa-bullhorn"></i>
+            <span>Специалист по рекламе и PR — это стратег, аналитик и storyteller в одном лице.</span>
+            <i class="fas fa-handshake"></i>
+        </div>
+    </div>
+</body>
+</html>
